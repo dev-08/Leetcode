@@ -1,27 +1,36 @@
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        int start = 0;
-        int end = nums.size()-1;
-        int mid = 0;
+        
+        int n = nums.size();
+        int l = 0;
+        int r = n-1;
+        int m = l;
 
-        while(mid<=end){
-            if(nums[mid] == 2){
-                swap(nums[mid],nums[end]);
-                end--;
-            }
-            else if(nums[mid] == 0){
-                swap(nums[mid],nums[start]);
-                start++;
-                mid++;
-            }
-            else{
-                mid++;
-            }
+        while(m<=r){
+
+              if(nums[m] == 2) {
+                swap(nums,m,r); 
+                r--;
+            }else if(nums[m] == 0){
+                swap(nums,l,m); 
+                l++; 
+                m++; 
+                }else { m++; }
+
+            
+
+
         }
 
+   
+          
+
+    }
+
+    void swap(vector<int>& nums, int i, int j){
+        int c = nums[i];
+        nums[i] = nums[j];
+        nums[j] = c;
     }
 };
-
-
-// Time complexity: - o(n)
