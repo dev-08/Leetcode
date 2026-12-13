@@ -1,47 +1,45 @@
 class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
-        unordered_map<char,int> map;
+      unordered_map<char,int> map;
+      int match = 0;
+      
+        if(s1.length() > s2.length()){
+            return false;
+        }
 
-
-        for(int i = 0; i<s1.size();i++){
-            if(map.find(s1[i])!= map.end()){
-                map[s1[i]]++;
+        for(int i=0 ; i<s1.length() ; i++){
+            if(map.find(s1[i])!=map.end()){
+                    map[s1[i]]++;
             }else{
                 map[s1[i]] = 1;
             }
         }
-
-        int match = 0;
-        int r = 0;
-        while (r<s2.size()){
-
-                if(map.find(s2[r])!=map.end()){
-                    int cnt = map[s2[r]] -1 ;
-                    map[s2[r]]--;
-                    if(cnt == 0){
+        int mapsize = map.size();
+        for(int i = 0; i<s2.length(); i++){
+            if(map.find(s2[i])!=map.end()){
+                map[s2[i]] -- ;
+                if(map[s2[i]] == 0){
                         match++;
-                    }
+                }
+            }
+
+            if(i>=s1.length()){
+                if(map.find(s2[i-s1.length()]) != map.end()){
+                    map[s2[i-s1.length()]]++;
+                     if(map[s2[i-s1.length()]] == 1){
+                        match--;
+                 }
                 }
 
+            }
 
-                if(r>=s1.size()){
+            if(match == mapsize){
+                return true;
 
-                    if(map.find(s2[r-s1.size()]) != map.end()){
-                        int cnt = map[s2[r-s1.size()]] + 1;
-                        map[s2[r-s1.size()]]++;
-                        if(cnt == 1){
-                            match--;
-                        }
-                    }
-                }
-                r++;
-
-                if(match==map.size()){
-                    return true;;
-                }
+            }
         }
-
         return false;
+
     }
 };
